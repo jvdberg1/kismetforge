@@ -283,122 +283,87 @@ If a behaviour does nothing AND shows no message, suspect a silently-dead exec p
 
 ## Step 8 - Steam Workshop registration
 
-A local `.pak` only works for clients who already have that exact file. To let the public join,
-the mod must be a **Steam Workshop item**: subscribers auto-download it and the server pulls it by
-**Workshop ID**.
+This whole flow was proven end-to-end shipping a real mod ("Braaibroodjie Enhance", id 3754990186).
+For **Conan Exiles Enhanced** the only path to a usable public mod is the **Dev Kit** - but a
+headless-built mod needs the steps below to register, cook, and tag correctly.
 
-**For Conan Exiles Enhanced you must publish through the Dev Kit.** A raw command-line upload does
-*not* produce a usable Enhanced item (see the warning). The catch with this repo's workflow is that
-the Dev Kit GUI only lists/uploads mods that *its own* "Create a new mod" wizard registered -- a
-**headless-built mod never appears** in "Select active mod" (adding a `ModController` asset by hand
-does **not** register it). So to publish a headless mod you must first make it a proper
-Dev-Kit-registered mod (recreate via the wizard and migrate your content into it), then Build +
-Upload from the Dev Kit -- that is what applies the **Enhanced** validation/tagging.
-
-> **WARNING (learned the hard way):** SteamCMD `workshop_build_item` *uploads* fine to app 440900
-> and returns a Workshop ID -- **but the resulting item is auto-removed by Steam** ("violates
-> Community & Content Guidelines, only visible to you") and flagged **incompatible with Conan Exiles
-> Enhanced**, because a raw SteamCMD upload skips the Enhanced validation/tagging the Dev Kit applies.
-> So the CLI is **NOT** a publish path for a public Enhanced mod. The steps below are kept for
-> reference (private/other-game use, or updating the pak of an already-Dev-Kit-published item), but
-> for a live Enhanced Workshop mod, use the Dev Kit.
+> **Publish through the Dev Kit, NOT the CLI.** A raw SteamCMD `workshop_build_item` upload
+> succeeds and returns an ID, **but Steam auto-removes the item** ("violates guidelines, only
+> visible to you") and flags it *incompatible with Enhanced* - it skips the Enhanced
+> validation/tagging the Dev Kit applies. `tools/publish-workshop.ps1` is kept only for reference /
+> private / non-Enhanced use.
 
 ### Prerequisites
-- **`steamcmd.exe` for Windows** (https://developer.valvesoftware.com/wiki/SteamCMD): download
-  `steamcmd.zip`, extract it (e.g. to `D:\Tools\steamcmd\`).
-- A Steam account that **owns Conan Exiles**.
-- A **250x250** preview image (jpg/png).
-- A cooked `.pak` (from `cook.ps1`).
-- An **alphanumeric Windows username** (a username with special characters has been reported to
-  break uploads).
+- Steam client running + logged into the account that **owns Conan Exiles**.
+- A **250x250** preview image; an **alphanumeric** Windows username (special chars break uploads).
 
-### Step A -- one-time Steam login (caches credentials + Steam Guard)
-```
-D:\Tools\steamcmd\steamcmd.exe +login <SteamLoginName> +quit
-```
-Use your Steam **login name** (not the numeric profile id); enter your password + Steam Guard code
-at the prompt. The first run also downloads ~200 MB of Steam files.
+### 1. Make the Dev Kit list your (headless-built) mod
+The "Select active mod" list only shows mods the Dev Kit's registry knows. A mod built the headless
+way (this repo's whole approach) often does **not** appear at first, and adding a `ModController`
+asset by hand does **not** fix it.
+- Launch with `-ModDevKit` (use `RunDevKit.bat`, which already includes it). On NVIDIA GPUs that
+  crash with a D3D12 `EXCEPTION_STACK_OVERFLOW`, add `-d3d11`.
+- **Do NOT delete the existing mod folder to "recreate" it** - deleting it makes the editor crash on
+  launch with an AssetRegistry stack overflow.
+- Instead, use the Dev Kit button -> **Create a new mod** with a *throwaway* name. That forces a
+  registry re-scan, after which **your real mod appears** in "Select active mod". Select it (ignore
+  the throwaway).
 
-> Heads-up: logging in here can bump your **desktop** Steam client into Offline mode. Afterwards,
-> run `steamcmd +logout +quit` and set the desktop client back **Online** (Steam menu -> Go Online).
+### 2. Open the mod-kit window
+**Window menu -> "Conan Exiles Devkit"** opens the mod-kit window (Mod Info + Build + Upload). Set
+the Name (= Workshop title), description, version, **preview image**, and Steam visibility = Hidden.
 
-### Step B -- publish with `tools/publish-workshop.ps1`
-The script stages a clean folder containing only the pak, writes the `.vdf` descriptor
-(see `tools/workshop_item.vdf.example`), and runs `workshop_build_item` with your cached login --
-it never handles your password.
-
-**Create a NEW item** (`-PublishedFileId 0`):
+### 3. Cook with the script - the GUI "Build mod" fails
+The window's **Build mod** runs `BuildMod` **without** `-NoCompile` and errors
+`Failed to find command BuildMod` on most installs. Cook with the repo script instead (it uses
+`-NoCompile`, which resolves the command):
 ```powershell
-.\tools\publish-workshop.ps1 -SteamUser <name> -PublishedFileId 0 `
-    -Pak .\dist\<ModName>.pak -PreviewFile .\workshop\preview_250.png `
-    -Title "<Display Name>" -Description "<short description>" -ChangeNote "v1.0.0 initial release" `
-    -Visibility 2 -SteamCmd "D:\Tools\steamcmd\steamcmd.exe"
+.\tools\cook.ps1 -ModName <ModName> -DistDir .\dist
 ```
-On success SteamCMD prints `Create new workshop item ( PublishFileID <ID> )` -- **that number is
-your Workshop ID.** Start with `-Visibility 2` (hidden) to test, then re-run to go public (below).
 
-**UPDATE an existing item** (pass its real id):
-```powershell
-.\tools\publish-workshop.ps1 -SteamUser <name> -PublishedFileId <WorkshopID> `
-    -Pak .\dist\<ModName>.pak -PreviewFile .\workshop\preview_250.png `
-    -Title "<Display Name>" -ChangeNote "v1.0.1 - what changed" `
-    -Visibility 0 -SteamCmd "D:\Tools\steamcmd\steamcmd.exe"
-```
-Identical command, just with the existing `PublishedFileId` -- it pushes a new version to the **same
-item**, and subscribers + the server auto-pull it. (Going public = update the item with `-Visibility 0`.)
+### 4. CRITICAL - the Workshop ID must be baked into the pak
+Conan decides **Steam vs Local** by whether the pak's embedded `modinfo.json` has
+`steamWorkshopFileIds.mainClient` (the Workshop ID). A pak cooked **before** the item existed has it
+empty -> the server reports it as a **Non-Steam Mod** and every client mismatch-kicks. So it's a
+two-pass dance on first publish:
+1. In the mod-kit window click **Upload built mod to Steam** -> Steam creates the item, returns the
+   ID, and the Dev Kit writes it into `modinfo.json` **on disk** (but the *uploaded pak* still has it
+   empty, because the GUI cook failed in step 3).
+2. **Re-cook** (step 3) so the pak now embeds the ID, then **Upload built mod to Steam** again.
+3. Verify the ID is actually in the cooked pak before trusting it:
+   ```powershell
+   # Output\<Mod>.pak must contain:  "steamWorkshopFileIds": { "mainClient": "<ID>" }
+   python -c "print(b'\"mainClient\": \"<ID>\"' in open(r'<DevKit>\UE4\Saved\Mods\<Mod>\Output\<Mod>.pak','rb').read())"
+   ```
+   (Compare against a known Steam mod like Pippi: its pak has `mainClient` set; a Local mod's is `{}`.)
 
-Visibility values: `0` public, `1` friends-only, `2` hidden.
-
-### Record the Workshop ID
-After the first publish, write the ID into the mod's `modinfo.json`
-(`steamPublishedFileId` and `steamWorkshopFileIds`) so it is on record. The Dev Kit would do this
-automatically; the CLI does not, but it does **not** affect a subscribe-based workflow -- the server
-downloads by ID and clients receive the pak via their subscription.
-
-### Deploy on the server
+### 5. Deploy on the server - it must serve the WORKSHOP pak
+The server has to run the **workshop-downloaded** pak (which carries the ID -> Source: Steam), not a
+hand-cooked local pak. Flip the item **Public** first (anonymous SteamCMD can't fetch a Hidden item),
+then with a `MOD_IDS`-style installer:
 ```bash
-steamcmd +login anonymous +workshop_download_item 440900 <WorkshopID> +quit
-#  -> lands at  steamapps/workshop/content/440900/<WorkshopID>/<Mod>.pak
-#  copy that .pak to  ConanSandbox/Mods/<Mod>.pak ; add  *<Mod>.pak  to modlist.txt ; restart
+# add <ID> to MOD_IDS, then the installer runs:
+steamcmd +login anonymous +workshop_download_item 440900 <ID> +quit
+#  -> copies that pak into ConanSandbox/Mods/ and writes modlist.txt -> restart
 ```
-App ids: **440900** = client / Workshop content, **443030** = dedicated-server binary. If your
-server tooling uses a `MOD_IDS` list + installer, add `<WorkshopID>` and re-run it. The item must be
-**public (or unlisted)** for the server's anonymous download -- a **hidden** item will not download
-anonymously.
+Confirm in the in-game server browser: **Non-Steam Mods: 0**. (If the installer rewrites modlist
+purely from MOD_IDS, a manually-added local `*Mod.pak` line gets dropped - which is correct here.)
 
-> If the uploaded pak is byte-identical to the one already on the server (same md5), subscribers get
-> a **matching** pak and can join immediately -- you do not even have to change the server first.
+### 6. Clients
+Players **Subscribe** -> Steam delivers the same pak -> they match the server and join. Steam often
+lags a version behind (stale workshop cache); **Unsubscribe + re-Subscribe** forces a fresh download
+(or drop the correct pak into `steamapps\workshop\content\440900\<ID>\` as a stopgap).
 
-### Verify a client loads it from Steam (not a leftover local pak)
-1. **Remove any hand-copied pak** from `...\Conan Exiles\ConanSandbox\Mods\` and clear that folder's
-   `modlist.txt`.
-2. **Subscribe** to the Workshop item -> Steam downloads to
-   `steamapps\workshop\content\440900\<WorkshopID>\`.
-3. Launch -> **Main Menu -> Mods** -> enable it -> join. With the local Mods folder empty, the only
-   possible source is the Workshop download, so a successful load proves it came from Steam.
-
-### Gotchas
-- **Version alignment:** publish a cook built against the **live** game version players run. After a
-  Funcom patch, re-cook and **update the same item**.
-- All players must run the **same mod version** as the server (Workshop normally keeps this in sync).
-- Common errors: `Couldn't initialize SteamAPI...` (Steam/steamcmd not logged in);
-  `Unexpected error ... item ... correct account on Steam?` (wrong account, or the item was removed).
-- Keep overlays as small as the feature needs (a 5000-row table overlay works but is a large
-  patch-break surface).
-
-### Dev Kit GUI path (alternative, often not worth it)
-The Dev Kit's toolbar Dev Kit button -> **Mod Info** -> **Build** -> **Upload** also publishes, BUT
-only for mods its "Create a new mod" wizard registered. A **headless-built mod will not appear** in
-"Select active mod", and adding a `ModController` asset by hand does not fix that -- so for this
-repo's mods, the **CLI above is the route**. (The GUI can also crash on some setups, e.g. a D3D12
-`EXCEPTION_STACK_OVERFLOW` on certain NVIDIA GPUs; launch with `-d3d11` to dodge it.)
+### Updating later
+`cook.ps1` (re-cook - the ID stays embedded) -> Dev Kit **Upload built mod to Steam** (same item) ->
+the server's `MOD_IDS` installer/cron re-pulls it. App ids: **440900** = client/Workshop,
+**443030** = dedicated-server binary.
 
 ### Sources
-- SteamCMD Workshop upload (`workshop_build_item`): https://steamcommunity.com/sharedfiles/filedetails/?id=1881151743
-- Conan Exiles Enhanced - Modding & Uploading (Inflexion/Funcom): https://exiles-enhanced.inflexion.io/modding/uploading/
-- Dev Blog #13: Make your own mods: https://www.conanexiles.com/blog/dev-blog-13-make-your-own-mods-in-conan-exiles/
-- Official Conan Exiles Wiki - Modding: https://conanexiles.fandom.com/wiki/Modding
-- Server mod setup: https://xgamingserver.com/docs/conan-exiles/mod-setup
+- SteamCMD workshop upload (reference only): https://steamcommunity.com/sharedfiles/filedetails/?id=1881151743
+- Conan Exiles Enhanced - Modding & Uploading: https://exiles-enhanced.inflexion.io/modding/uploading/
+- Dev Blog #13: https://www.conanexiles.com/blog/dev-blog-13-make-your-own-mods-in-conan-exiles/
+- Conan Exiles Wiki - Modding: https://conanexiles.fandom.com/wiki/Modding
 
 ---
 
