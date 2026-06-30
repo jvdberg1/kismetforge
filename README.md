@@ -335,6 +335,30 @@ installer. **Remove the hand-copied local test pak** so there is no duplicate.
 Re-cook, then **Upload to the same Workshop item** (do not make a new one) -> Steam pushes the new
 version; the server (on restart/cron) and subscribed clients pull it automatically.
 
+### Automating updates from the command line (optional)
+The first publish should go through the Dev Kit (it mints the Workshop ID and bakes it into the
+pak's `modinfo.json`). **Subsequent updates** can be automated with `tools/publish-workshop.ps1`,
+which wraps SteamCMD's `workshop_build_item` (the official CLI upload path) - so a new cook can be
+re-published to the same item without the GUI:
+
+```powershell
+# one-time: cache your Steam login + Steam Guard
+steamcmd +login <SteamUser> +quit
+# then, after each cook:
+.\tools\publish-workshop.ps1 -SteamUser <you> -PublishedFileId <yourWorkshopID> `
+    -Pak .\dist\<ModName>.pak -PreviewFile .\workshop\preview_250.png `
+    -Title "<Display Name>" -ChangeNote "v1.0.1" -Visibility 0
+```
+
+It stages a clean folder with only the pak, writes the `.vdf` descriptor
+(see `tools/workshop_item.vdf.example`), and runs SteamCMD with your cached login (no password is
+handled by the script). Needs `steamcmd.exe` for Windows.
+
+**Caveats:** Steam gates whether a game accepts third-party SteamCMD uploads - **app 440900 (Conan)
+is not officially documented for it**, so verify one manual run succeeds before wiring it into a
+pipeline. Creating a *new* item this way also won't bake the Workshop ID into the pak's
+`modinfo.json` (the Dev Kit does that) - which is why first publish stays a Dev Kit job.
+
 ### Gotchas
 - **Version alignment:** the Dev Kit may be a **preview ahead of the live game**. Publish a cook
   built against the **live** version players run, or the Workshop pak reads as *"too old / wrong
@@ -432,6 +456,8 @@ kismetforge/
     kf_t3d.py                       T3D Blueprint-graph generator library
     cook.ps1                        headless cook + pack (RunUAT BuildMod)
     deploy-mod.ps1                  deploy pak to server + client, restart
+    publish-workshop.ps1            automate Workshop UPDATES via SteamCMD workshop_build_item
+    workshop_item.vdf.example       reference descriptor for the above
   examples/
     hearthstone/
       README.md                     the full worked build

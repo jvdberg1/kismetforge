@@ -1,0 +1,14 @@
+// Steam Workshop descriptor for SteamCMD's  workshop_build_item <this-file>
+// publish-workshop.ps1 generates this for you; this is a reference of the format.
+// KeyValues format: escape backslashes in paths (C:\\path\\to\\folder). Forward slashes also work.
+"workshopitem"
+{
+    "appid"           "440900"          // Conan Exiles (client / Workshop content app)
+    "publishedfileid" "0"               // 0 = create new; an existing Workshop ID = update that item
+    "contentfolder"   "C:/path/to/folder-containing-only-the.pak"
+    "previewfile"     "C:/path/to/preview_250.png"
+    "visibility"      "2"               // 0 = public, 1 = friends only, 2 = hidden, 3 = unlisted
+    "title"           "Braaibroodjie Enhance"
+    "description"     "Higher level cap + craftable Hearthstone (set home / recall)."
+    "changenote"      "v1.0.0 - initial release"
+}
