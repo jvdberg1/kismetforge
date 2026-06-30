@@ -283,27 +283,77 @@ If a behaviour does nothing AND shows no message, suspect a silently-dead exec p
 
 ## Step 8 - Steam Workshop registration
 
-Local `.pak` testing needs no Workshop. To publish so other players auto-download it:
+A local `.pak` only works for clients who have that exact file. To let the public join, the mod
+must be a **Steam Workshop item**: subscribers auto-download it, and the server pulls it by
+**Workshop ID**. (Verified against Funcom/Inflexion's Enhanced modding docs - see Sources.)
 
-1. In the Dev Kit, open the **Mod** (Modding tab) and use **"Create / Edit Mod"** to fill the
-   Workshop listing: name, description, preview image, change notes.
-2. **Upload to Steam Workshop** from the Dev Kit's mod-upload UI. You must be logged into the
-   Steam account that owns Conan Exiles; Steam assigns a numeric **Workshop ID** on first upload.
-3. The published item lives at `steamcommunity.com/sharedfiles/filedetails/?id=<WorkshopID>`.
-4. **On the server**, switch from the local test pak to the Workshop mod: put the Workshop ID in
-   the server's mod list (most launchers/automation use a `MOD_IDS`-style list); the server
-   downloads it to `steamapps/workshop/content/440900/<WorkshopID>/` and you reference that pak in
-   `modlist.txt`. Players who subscribe get it automatically.
-5. **Updating:** re-cook, re-upload from the Dev Kit (same Workshop item) -> Steam pushes the new
-   version. Clients and the server pull it on next launch/restart.
+### Prerequisites
+- **Steam running + logged in** to the account that **owns Conan Exiles** (the Dev Kit uploads via
+  Steamworks). If not, you get `Couldn't initialize SteamAPI. Are you sure Steam is running and you
+  are logged in?`
+- First upload prompts the **Steam Workshop legal agreement** - accept it once.
+- A **preview image** (Steam wants **250x250 px**, jpg/png).
+- **No special characters** in the mod name. Known trap: a **non-alphanumeric Windows username**
+  breaks the upload; the documented workaround is to upload from a clean alphanumeric admin user.
 
-Notes & gotchas:
-- The Conan **client** app id is `440900`; the **dedicated server** app id is `443030`.
-- All players must run the **same mod version** as the server. Workshop normally keeps everyone in
-  sync, but right after a Funcom game patch a mod can be briefly "too old" until the author
-  re-uploads - plan for that on a live server (a vanilla-fallback keeps the server joinable).
-- Keep overlays as small as the feature needs: a full-table overlay (e.g. 5000-row ItemTable)
+### Upload from the Dev Kit
+1. Click the **wand-and-plug "Conan Exiles DevKit"** toolbar button -> the **Mod Info** window.
+2. Fill **mod name**, **display name** (friendly Workshop title), **version number**,
+   **description**, **preview image**; set **Visibility = Hidden** until you have tested it live.
+3. **Build Mod** (the GUI equivalent of `cook.ps1`'s `RunUAT BuildMod`; the `Output\<Mod>.pak` is
+   what ships).
+4. **Upload.** On the **first** upload Steam **creates a new Workshop item, assigns a numeric
+   Workshop ID, and the Dev Kit writes that ID into `modinfo.json` inside the pak** (Enhanced stores
+   it in `steamWorkshopFileIds`; a ported legacy id is kept but not reused). Enhanced auto-tags it
+   **"Enhanced"**. The item lives at `steamcommunity.com/sharedfiles/filedetails/?id=<WorkshopID>`.
+   Flip to **Public** when ready.
+
+> **ModController is NOT required** for the overlay approach used here. A ModController is only for
+> *merging* DataTables; full-table **overlay-replace** + a `Local/` Blueprint mounts clean without
+> one. The Dev Kit writes `modinfo.json` on upload regardless.
+
+### Deploy the published mod on the server
+The server downloads the mod by Workshop ID (anonymous SteamCMD works for Conan):
+
+```bash
+steamcmd +login anonymous +workshop_download_item 440900 <WorkshopID> +quit
+#  -> lands at  steamapps/workshop/content/440900/<WorkshopID>/<Mod>.pak
+#  copy that .pak into  ConanSandbox/Mods/<Mod>.pak  and list it in modlist.txt:
+#     *Pippi.pak
+#     *<Mod>.pak          (one per line, '*' prefix, load order matters)
+#  then restart the server.
+```
+
+App ids: **440900** = client / Workshop content; **443030** = dedicated-server binary. If your
+server tooling uses a `MOD_IDS` list + an installer, just add `<WorkshopID>` to it and re-run the
+installer. **Remove the hand-copied local test pak** so there is no duplicate.
+
+**Clients** simply **Subscribe** on the Workshop -> Steam auto-downloads -> enable in
+**Main Menu -> Mods** in the same set/order as the server. No more manual copying or mismatch kicks.
+
+### Updating later
+Re-cook, then **Upload to the same Workshop item** (do not make a new one) -> Steam pushes the new
+version; the server (on restart/cron) and subscribed clients pull it automatically.
+
+### Gotchas
+- **Version alignment:** the Dev Kit may be a **preview ahead of the live game**. Publish a cook
+  built against the **live** version players run, or the Workshop pak reads as *"too old / wrong
+  version"* until live catches up. After every Funcom patch, **re-cook and re-upload**. A server
+  vanilla-fallback keeps it joinable in the meantime.
+- All players must run the **same mod version** as the server (Workshop normally syncs this).
+- Common upload errors: `Couldn't initialize SteamAPI...` (Steam not running/logged in);
+  `Unexpected error. Are you sure the item hasn't been deleted ... correct account on Steam?`
+  (wrong Steam account, or the item was removed).
+- Keep overlays as small as the feature needs: a full-table overlay (e.g. a 5000-row ItemTable)
   works but is a large patch-break surface. Prefer the minimum rows/assets for production.
+
+### Sources
+- Conan Exiles Enhanced - Modding & Uploading (Inflexion/Funcom): https://exiles-enhanced.inflexion.io/modding/uploading/
+- Dev Blog #13: Make your own mods: https://www.conanexiles.com/blog/dev-blog-13-make-your-own-mods-in-conan-exiles/
+- Official Conan Exiles Wiki - Modding: https://conanexiles.fandom.com/wiki/Modding
+- Mod Controller basics: https://www.conanexiles.com/wp-content/wiki/2685370865.html
+- Server mod setup: https://xgamingserver.com/docs/conan-exiles/mod-setup
+- DevKit upload failures/fixes: https://forums.funcom.com/t/devkit-problems-uploading-the-mod-file-to-steam-fixed-up/121457
 
 ---
 
