@@ -6,8 +6,11 @@
 # This script can technically create a new item too (PublishedFileId 0), but a new item created here
 # will NOT have that ID baked into the pak. Use the Dev Kit once, grab the WorkshopID, then use THIS
 # script to automate UPDATES (re-uploading new cooks to the SAME item).
-# NOTE: Steam gates whether a game accepts third-party SteamCMD uploads; app 440900 (Conan) is not
-# officially documented for it -- VERIFY one manual run works before trusting it in a pipeline.
+# WARNING (observed for CONAN EXILES ENHANCED): this UPLOADS fine to app 440900 and returns a Workshop
+# ID, BUT the resulting item is AUTO-REMOVED by Steam ("violates guidelines, only visible to you") and
+# flagged "incompatible with Enhanced" -- a raw SteamCMD upload skips the Enhanced validation/tagging the
+# Dev Kit applies. So this is NOT a publish path for a public Enhanced mod; publish via the Dev Kit. Kept
+# for reference / private / other-game use / updating the pak of an already-Dev-Kit-published item.
 #
 # AUTH (do once, interactively, so SteamCMD caches your login + Steam Guard):
 #     steamcmd +login <SteamUser> +quit        # enter password + Guard code at the prompt
