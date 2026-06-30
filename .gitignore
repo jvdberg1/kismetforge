@@ -1,0 +1,30 @@
+# Build output
+dist/
+*.pak
+*.ucas
+*.utoc
+
+# Logs / scratch
+*.log
+/tmp/
+scratch/
+
+# Local secrets / server config (NEVER commit)
+*.env
+.env*
+deploy.local.*
+server.local.*
+*secret*
+*.key
+*.pem
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.pyc
