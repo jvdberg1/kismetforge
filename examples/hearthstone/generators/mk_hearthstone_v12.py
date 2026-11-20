@@ -305,7 +305,7 @@ for nm in ORDER:
     for pn in n.order:out.write(emit(nm,pn,n.pins[pn])+"\n")
     out.write("End Object\n")
 txt=out.getvalue();txt.encode("ascii")
-open(r"D:\MyDev\conan-mod\hearth_bind_v12.txt","wb").write(txt.encode("ascii"))
+open(r"D:\MyDev\projects\conan-mod\hearth_bind_v12.txt","wb").write(txt.encode("ascii"))
 import os
-print("WROTE hearth_bind_v12.txt bytes=%d nodes=%d links=%d"%(os.path.getsize(r"D:\MyDev\conan-mod\hearth_bind_v12.txt"),len(ORDER),len(LINKS)))
+print("WROTE hearth_bind_v12.txt bytes=%d nodes=%d links=%d"%(os.path.getsize(r"D:\MyDev\projects\conan-mod\hearth_bind_v12.txt"),len(ORDER),len(LINKS)))
 print("reciprocity OK")

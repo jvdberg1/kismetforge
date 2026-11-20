@@ -8,7 +8,7 @@
 # Usage:
 #   .\tools\deploy-mod.ps1 -Pak "D:\MyDev\yourmod\dist\YourMod.pak" -ServerSsh myserver
 param(
-  [string]$Pak        = "D:\MyDev\kismetforge\dist\ExampleMod.pak",
+  [string]$Pak        = "D:\MyDev\projects\kismetforge\dist\ExampleMod.pak",
   [string]$ServerSsh  = "myserver",                                    # ssh alias OR user@host
   [string]$ServerMods = "/home/conan/Conan-Server/ConanSandbox/Mods",  # server Mods dir
   [string]$Service    = "conan-server",                                # systemd unit name

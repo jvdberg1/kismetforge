@@ -70,6 +70,6 @@ UnrealEditor-Cmd ... -script=data\set_item_cooldown.py
 ```
 
 > These scripts are the **actual** ones used to ship the mod, so they still reference the original
-> mod name (`BraaibroodjieTweaks`), item id `50001`, and absolute `D:\MyDev\conan-mod` paths.
+> mod name (`BraaibroodjieTweaks`), item id `50001`, and absolute `D:\MyDev\projects\conan-mod` paths.
 > Treat them as a worked reference: change the mod name, IDs, ingredient, and paths for your own
 > mod. The technique and the field semantics are what transfer.
