@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {"title": "KismetForge physical deployment", "subtitle": "where each part runs"},
+  "legend": {
+    "platform": "Scripts and files on your Windows PC",
+    "sbsa": "Conan Exiles Dev Kit on your PC",
+    "scheme": "Game client on your PC",
+    "external": "Remote host or Steam service"
+  },
+  "components": [
+    {"id": "scripts", "type": "platform", "label": "PowerShell scripts", "sublabel": "tools folder", "icon": "terminal", "size": [150, 100], "pos": [60, 100]},
+    {"id": "devkit", "type": "sbsa", "label": "Dev Kit", "sublabel": "RunUAT and editor", "icon": "desktop", "size": [150, 100], "pos": [340, 100]},
+    {"id": "steam", "type": "external", "label": "Steam Workshop", "sublabel": "app 440900", "icon": "cloud", "size": [150, 100], "pos": [720, 100]},
+    {"id": "client", "type": "scheme", "label": "Steam client Mods", "sublabel": "ConanSandbox Mods", "icon": "volume", "size": [150, 100], "pos": [60, 290]},
+    {"id": "dist", "type": "platform", "label": "dist folder", "sublabel": "ModName.pak", "icon": "file", "size": [150, 100], "pos": [340, 290]},
+    {"id": "mods", "type": "external", "label": "Server Mods folder", "sublabel": "pak and modlist.txt", "icon": "volume", "size": [150, 100], "pos": [720, 290]},
+    {"id": "service", "type": "external", "label": "conan-server", "sublabel": "systemd, port 7777", "icon": "server", "size": [150, 100], "pos": [720, 480]}
+  ],
+  "boundaries": [
+    {"kind": "region", "label": "Windows PC", "wraps": ["scripts", "devkit", "dist", "client"]},
+    {"kind": "region", "label": "Linux game server", "wraps": ["mods", "service"]}
+  ],
+  "connections": [
+    {"from": "scripts", "to": "devkit", "label": "cook"},
+    {"from": "devkit", "to": "dist", "label": "pak", "fromSide": "bottom", "toSide": "top"},
+    {"from": "dist", "to": "client", "label": "copy", "fromSide": "left", "toSide": "right"},
+    {"from": "dist", "to": "mods", "label": "ssh and scp", "fromSide": "right", "toSide": "left"},
+    {"from": "mods", "to": "service", "label": "restart", "fromSide": "bottom", "toSide": "top"},
+    {"from": "devkit", "to": "steam", "label": "upload", "fromSide": "right", "toSide": "left"}
+  ],
+  "cards": []
+}
