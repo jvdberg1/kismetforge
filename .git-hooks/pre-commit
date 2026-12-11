@@ -1,0 +1,44 @@
+#!/bin/bash
+# pre-commit -- KismetForge documentation gate (rules/documentation.md).
+# Run by the global ~/.git-hooks/pre-commit for any repo that has this file. Blocks a commit that
+# changes code or docs without README.md and a new RELEASENOTES.md entry staged in the SAME commit,
+# and one whose README version row disagrees with the newest release-notes entry.
+# Emergency bypass (then add the docs straight after): SKIP_DOCS_GATE=1 git commit ...
+set -uo pipefail
+
+STAGED=$(git diff --cached --name-only)
+ERRORS=0
+err() { echo "[docs-gate] BLOCKED: $1" >&2; ERRORS=$((ERRORS + 1)); }
+ok()  { echo "[docs-gate] ok: $1"; }
+
+is_staged()  { echo "$STAGED" | grep -qx "$1"; }
+any_staged() { echo "$STAGED" | grep -qE "$1"; }
+
+# Scripts, examples, guides, diagrams and the hooks themselves count as a change that needs its release-notes line.
+CODE='^(tools|examples|docs)/|^\.git-hooks/|^\.gitattributes$'
+
+if any_staged "$CODE"; then
+  if is_staged README.md; then ok "README.md staged"; else err "README.md must be updated and staged with this change (version row, diagrams)"; fi
+  if is_staged RELEASENOTES.md; then ok "RELEASENOTES.md staged"; else err "RELEASENOTES.md needs a new top entry staged with this change"; fi
+fi
+
+if is_staged RELEASENOTES.md; then
+  # Read the STAGED copies, not the working tree: that is what the commit will contain.
+  TOP=$(git show :RELEASENOTES.md | grep -m1 -E '^## [0-9]+\.[0-9]+\.[0-9]+')
+  TOP_VER=$(echo "$TOP" | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' | head -1)
+  TOP_DATE=$(echo "$TOP" | grep -oE '[0-9]{4}-[0-9]{2}-[0-9]{2}' | head -1)
+  TODAY=$(date +%Y-%m-%d)
+  if [ "$TOP_DATE" = "$TODAY" ]; then ok "release-notes entry dated today ($TOP_VER)"; else err "newest RELEASENOTES.md entry is dated '$TOP_DATE', not today ($TODAY)"; fi
+  if git cat-file -e :README.md 2>/dev/null; then
+    README_VER=$(git show :README.md | grep -m1 -E '^\| *Version *\|' | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' | head -1)
+    if [ -n "$README_VER" ] && [ "$README_VER" != "$TOP_VER" ]; then
+      err "README version row says '$README_VER' but the newest release-notes entry is '$TOP_VER'"
+    elif [ -n "$README_VER" ]; then ok "README version matches ($README_VER)"; fi
+  fi
+fi
+
+if [ $ERRORS -gt 0 ]; then
+  echo "[docs-gate] COMMIT BLOCKED: $ERRORS documentation issue(s). Stage the docs in this commit." >&2
+  exit 1
+fi
+exit 0

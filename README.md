@@ -15,6 +15,11 @@ KismetForge is the **logic-mod** sibling of [ExileForge](https://github.com/jvdb
 
 Verified on the **Conan Exiles Enhanced Dev Kit**, UE `5.6.1-366792 (++exiles+release)`, Windows.
 
+| Item | Value |
+|---|---|
+| Version | 0.0.2 |
+| Release notes | [RELEASENOTES.md](RELEASENOTES.md) |
+
 > **Read [`docs/T3D-PASTE-GUIDE.md`](docs/T3D-PASTE-GUIDE.md) first.** It explains the one trick
 > the whole repo rests on. The [`examples/hearthstone`](examples/hearthstone) folder is the full
 > worked build.
@@ -23,24 +28,63 @@ Verified on the **Conan Exiles Enhanced Dev Kit**, UE `5.6.1-366792 (++exiles+re
 
 ## Table of contents
 
-1. [Why this exists](#why-this-exists)
-2. [Prerequisites](#prerequisites)
-3. [How the pieces fit together](#how-the-pieces-fit-together)
-4. [The mod anatomy](#the-mod-anatomy)
-5. [Quick start](#quick-start)
-6. [Step 1 - Dev Kit setup](#step-1---dev-kit-setup)
-7. [Step 2 - Author Blueprint logic (T3D paste)](#step-2---author-blueprint-logic-t3d-paste)
-8. [Step 3 - Edit data headless (items / recipes / feats)](#step-3---edit-data-headless-items--recipes--feats)
-9. [Step 4 - CookInfo.ini](#step-4---cookinfoini)
-10. [Step 5 - Cook](#step-5---cook)
-11. [Step 6 - Deploy (server + client)](#step-6---deploy-server--client)
-12. [Step 7 - Testing](#step-7---testing)
-13. [Step 8 - Steam Workshop registration](#step-8---steam-workshop-registration)
-14. [Failure modes and fixes](#failure-modes-and-fixes)
-15. [What automates and what does not](#what-automates-and-what-does-not)
-16. [For AI agents / developers: build the same kind of mod](#for-ai-agents--developers-build-the-same-kind-of-mod)
-17. [Repo layout](#repo-layout)
-18. [License](#license)
+1. [How it works (diagrams)](#how-it-works-diagrams)
+2. [Why this exists](#why-this-exists)
+3. [Prerequisites](#prerequisites)
+4. [How the pieces fit together](#how-the-pieces-fit-together)
+5. [The mod anatomy](#the-mod-anatomy)
+6. [Quick start](#quick-start)
+7. [Step 1 - Dev Kit setup](#step-1---dev-kit-setup)
+8. [Step 2 - Author Blueprint logic (T3D paste)](#step-2---author-blueprint-logic-t3d-paste)
+9. [Step 3 - Edit data headless (items / recipes / feats)](#step-3---edit-data-headless-items--recipes--feats)
+10. [Step 4 - CookInfo.ini](#step-4---cookinfoini)
+11. [Step 5 - Cook](#step-5---cook)
+12. [Step 6 - Deploy (server + client)](#step-6---deploy-server--client)
+13. [Step 7 - Testing](#step-7---testing)
+14. [Step 8 - Steam Workshop registration](#step-8---steam-workshop-registration)
+15. [Failure modes and fixes](#failure-modes-and-fixes)
+16. [What automates and what does not](#what-automates-and-what-does-not)
+17. [For AI agents / developers: build the same kind of mod](#for-ai-agents--developers-build-the-same-kind-of-mod)
+18. [Repo layout](#repo-layout)
+19. [License](#license)
+
+---
+
+## How it works (diagrams)
+
+The editable source is [`docs/diagrams/kismetforge-architecture.drawio`](docs/diagrams/kismetforge-architecture.drawio)
+(three pages). Rebuild it with `python -X utf8 docs/diagrams/build.py`. Set `DRAWIO_EXE` and
+`AFLOW_PY` if draw.io or the aflow script are not in their default places.
+
+### 1. Components
+
+The repo is a set of scripts around the Dev Kit. A generator uses `kf_t3d.py` to write Blueprint graph
+text. The data scripts edit DataTables. `cook.ps1` builds the pak, `deploy-mod.ps1` ships it, and
+`publish-workshop.ps1` updates a Workshop item.
+
+![Components of KismetForge](docs/diagrams/1-components.png)
+
+### 2. Logical flow
+
+![Logical flow of KismetForge](docs/diagrams/2-logical-flow.png)
+
+1. You run a generator script. It builds a graph with `kf_t3d.py`.
+2. `write_graph` checks that every pin link has a partner, then writes an ASCII T3D text file.
+3. You paste the text into the Blueprint in the Dev Kit, fix the pins T3D cannot carry, compile and save.
+4. Data scripts edit the item, recipe and feat tables headless. You then close the editor.
+4b. If the editor is still open, `cook.ps1` stops with an error.
+5. `cook.ps1` runs `RunUAT BuildMod` and produces the pak. `deploy-mod.ps1` takes it.
+6. `deploy-mod.ps1` copies the pak to the server, sets owner and mode, and restarts the service. The server mounts the pak.
+7. `deploy-mod.ps1` also copies the same pak to the local Steam client `Mods` folder.
+8. You restart the client and join. The pak hashes must match or the server kicks you.
+
+### 3. Physical deployment
+
+Everything on the left runs on your Windows PC. The server is a Linux host that the script reaches with
+`ssh` and `scp`, and it runs the game as a systemd service. The code does not show where that host is
+hosted, so the picture does not either. Workshop uploads go through the Dev Kit.
+
+![Physical deployment of KismetForge](docs/diagrams/3-physical-deployment.png)
 
 ---
 
@@ -436,8 +480,11 @@ cooldown = `ReuseTime`; an unwired `Cast Failed` pin = silent failure. See
 kismetforge/
   README.md                         this file
   LICENSE                           MIT
+  RELEASENOTES.md                   release history
   docs/
     T3D-PASTE-GUIDE.md              the core technique (read first)
+    diagrams/                       draw.io source, JSON pages, build.py, PNGs, changelog
+  .git-hooks/pre-commit             docs gate: README + RELEASENOTES must be staged with code
   tools/
     kf_t3d.py                       T3D Blueprint-graph generator library
     cook.ps1                        headless cook + pack (RunUAT BuildMod)

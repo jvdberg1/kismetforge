@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "diagram_type": "workflow",
+  "meta": {"title": "KismetForge logical flow", "subtitle": "from graph code to a running mod"},
+  "legend": {
+    "channel": "You",
+    "platform": "Scripts in this repo",
+    "sbsa": "Conan Exiles Dev Kit",
+    "scheme": "Game server and game client",
+    "external": "Stop with an error"
+  },
+  "lanes": [
+    {"id": "you", "label": "You"},
+    {"id": "repo", "label": "Repo scripts"},
+    {"id": "stop", "label": "Stops", "variant": "exception"},
+    {"id": "kit", "label": "Dev Kit"},
+    {"id": "game", "label": "Server and client"}
+  ],
+  "nodes": [
+    {"id": "run", "lane": "you", "col": 0, "type": "channel", "label": "Run generator"},
+    {"id": "t3d", "lane": "repo", "col": 1, "type": "platform", "label": "Write T3D file"},
+    {"id": "paste", "lane": "kit", "col": 2, "type": "sbsa", "label": "Paste graph"},
+    {"id": "data", "lane": "kit", "col": 3, "type": "sbsa", "label": "Edit data tables"},
+    {"id": "cook", "lane": "repo", "col": 4, "type": "platform", "label": "Cook pak"},
+    {"id": "refuse", "lane": "stop", "col": 5, "type": "external", "label": "Editor open"},
+    {"id": "deploy", "lane": "repo", "col": 6, "type": "platform", "label": "Deploy pak"},
+    {"id": "server", "lane": "game", "col": 7, "type": "scheme", "label": "Server mounts pak"},
+    {"id": "client", "lane": "game", "col": 8, "type": "scheme", "label": "Client joins"}
+  ],
+  "edges": [
+    {"from": "run", "to": "t3d", "label": "1"},
+    {"from": "t3d", "to": "paste", "label": "2"},
+    {"from": "paste", "to": "data", "label": "3"},
+    {"from": "data", "to": "cook", "label": "4", "toSide": "bottom", "toPoint": [0.2, 1]},
+    {"from": "cook", "to": "refuse", "label": "4b", "fromSide": "bottom", "fromPoint": [0.8, 1], "toSide": "left"},
+    {"from": "cook", "to": "deploy", "label": "5"},
+    {"from": "deploy", "to": "server", "label": "6"},
+    {"from": "deploy", "to": "client", "label": "7"},
+    {"from": "server", "to": "client", "label": "8"}
+  ]
+}

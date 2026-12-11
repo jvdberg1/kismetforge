@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {"title": "KismetForge components", "subtitle": "scripts, Dev Kit and game hosts"},
+  "legend": {
+    "channel": "You",
+    "platform": "Scripts in this repo",
+    "sbsa": "Conan Exiles Dev Kit",
+    "scheme": "Game server and game client",
+    "external": "Steam Workshop"
+  },
+  "components": [
+    {"id": "modder", "type": "channel", "label": "Modder", "icon": "user", "size": [150, 100], "pos": [40, 60]},
+    {"id": "gens", "type": "platform", "label": "Graph generators", "sublabel": "examples/hearthstone", "icon": "python", "size": [150, 100], "pos": [320, 60]},
+    {"id": "t3d", "type": "platform", "label": "kf_t3d.py", "sublabel": "T3D library", "icon": "file", "size": [150, 100], "pos": [600, 60]},
+    {"id": "devkit", "type": "sbsa", "label": "Dev Kit editor", "sublabel": "Blueprints and tables", "icon": "desktop", "size": [150, 100], "pos": [880, 60]},
+    {"id": "data", "type": "platform", "label": "Data scripts", "sublabel": "data and probes", "icon": "python", "size": [150, 100], "pos": [600, 250]},
+    {"id": "cook", "type": "platform", "label": "cook.ps1", "sublabel": "RunUAT BuildMod", "icon": "terminal", "size": [150, 100], "pos": [1160, 60]},
+    {"id": "deploy", "type": "platform", "label": "deploy-mod.ps1", "sublabel": "copy and restart", "icon": "terminal", "size": [150, 100], "pos": [1160, 250]},
+    {"id": "publish", "type": "platform", "label": "publish-workshop.ps1", "sublabel": "SteamCMD update", "icon": "terminal", "size": [150, 100], "pos": [1440, 60]},
+    {"id": "workshop", "type": "external", "label": "Steam Workshop", "icon": "cloud", "size": [150, 100], "pos": [1440, 250]},
+    {"id": "client", "type": "scheme", "label": "Game client", "sublabel": "local Steam install", "icon": "laptop", "size": [150, 100], "pos": [880, 250]},
+    {"id": "server", "type": "scheme", "label": "Dedicated server", "sublabel": "Conan Exiles", "icon": "server", "size": [150, 100], "pos": [1160, 440]}
+  ],
+  "boundaries": [],
+  "connections": [
+    {"from": "modder", "to": "gens", "label": "run"},
+    {"from": "gens", "to": "t3d", "label": "use"},
+    {"from": "t3d", "to": "devkit", "label": "paste"},
+    {"from": "data", "to": "devkit", "label": "edit tables", "toSide": "left", "toPoint": [0, 0.85]},
+    {"from": "devkit", "to": "cook", "label": "cook"},
+    {"from": "cook", "to": "deploy", "label": "pak", "fromSide": "bottom", "toSide": "top"},
+    {"from": "deploy", "to": "client", "label": "copy", "fromSide": "left", "toSide": "right"},
+    {"from": "deploy", "to": "server", "label": "scp", "fromSide": "bottom", "toSide": "top"},
+    {"from": "cook", "to": "publish", "label": "pak"},
+    {"from": "publish", "to": "workshop", "label": "upload", "fromSide": "bottom", "toSide": "top"}
+  ],
+  "cards": []
+}

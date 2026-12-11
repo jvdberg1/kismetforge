@@ -1,0 +1,339 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="aflow"><diagram id="1-components" name="Components">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1862" pageHeight="685" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="p1-title" value="&lt;b&gt;KismetForge components&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=middle;fontSize=20;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="1782" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-subtitle" value="scripts, Dev Kit and game hosts" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontColor=#64748b;" vertex="1" parent="1">
+          <mxGeometry x="40" y="46" width="1782" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-txt0" value="Legend" style="text;html=1;align=left;verticalAlign=middle;fontSize=13;fontColor=#475569;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="600" width="100" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-txt1" value="You" style="text;html=1;align=left;verticalAlign=middle;fontSize=13;fontColor=#475569;" vertex="1" parent="1">
+          <mxGeometry x="66" y="625" width="96" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-txt2" value="Scripts in this repo" style="text;html=1;align=left;verticalAlign=middle;fontSize=13;fontColor=#475569;" vertex="1" parent="1">
+          <mxGeometry x="202" y="625" width="160" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-txt3" value="Conan Exiles Dev Kit" style="text;html=1;align=left;verticalAlign=middle;fontSize=13;fontColor=#475569;" vertex="1" parent="1">
+          <mxGeometry x="402" y="625" width="160" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-txt4" value="Steam Workshop" style="text;html=1;align=left;verticalAlign=middle;fontSize=13;fontColor=#475569;" vertex="1" parent="1">
+          <mxGeometry x="602" y="625" width="115" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-txt5" value="Game server and game client" style="text;html=1;align=left;verticalAlign=middle;fontSize=13;fontColor=#475569;" vertex="1" parent="1">
+          <mxGeometry x="757" y="625" width="212" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-modder" value="&lt;b&gt;Modder&lt;/b&gt;" style="shape=label;rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;fontColor=#23303D;strokeWidth=1.5;align=center;verticalAlign=middle;fontSize=17;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiM5NjczQTYiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik04IDdhNCA0IDAgMSAwIDggMGE0IDQgMCAwIDAgLTggMCIgLz4gPHBhdGggZD0iTTYgMjF2LTJhNCA0IDAgMCAxIDQgLTRoNGE0IDQgMCAwIDEgNCA0djIiIC8+PC9zdmc+;imageWidth=26;imageHeight=26;imageAlign=center;imageVerticalAlign=top;spacingTop=34;" vertex="1" parent="1">
+          <mxGeometry x="40" y="78" width="172" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-gens" value="&lt;b&gt;Graph generators&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:14px&quot; color=&quot;#64748b&quot;&gt;examples/hearthstone&lt;/font&gt;" style="shape=label;rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;fontColor=#23303D;strokeWidth=1.5;align=center;verticalAlign=middle;fontSize=17;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSIjODJCMzY2Ij48dGl0bGU+UHl0aG9uPC90aXRsZT48cGF0aCBkPSJNMTQuMjUuMThsLjkuMi43My4yNi41OS4zLjQ1LjMyLjM0LjM0LjI1LjM0LjE2LjMzLjEuMy4wNC4yNi4wMi4yLS4wMS4xM1Y4LjVsLS4wNS42My0uMTMuNTUtLjIxLjQ2LS4yNi4zOC0uMy4zMS0uMzMuMjUtLjM1LjE5LS4zNS4xNC0uMzMuMS0uMy4wNy0uMjYuMDQtLjIxLjAySDguNzdsLS42OS4wNS0uNTkuMTQtLjUuMjItLjQxLjI3LS4zMy4zMi0uMjcuMzUtLjIuMzYtLjE1LjM3LS4xLjM1LS4wNy4zMi0uMDQuMjctLjAyLjIxdjMuMDZIMy4xN2wtLjIxLS4wMy0uMjgtLjA3LS4zMi0uMTItLjM1LS4xOC0uMzYtLjI2LS4zNi0uMzYtLjM1LS40Ni0uMzItLjU5LS4yOC0uNzMtLjIxLS44OC0uMTQtMS4wNS0uMDUtMS4yMy4wNi0xLjIyLjE2LTEuMDQuMjQtLjg3LjMyLS43MS4zNi0uNTcuNC0uNDQuNDItLjMzLjQyLS4yNC40LS4xNi4zNi0uMS4zMi0uMDUuMjQtLjAxaC4xNmwuMDYuMDFoOC4xNnYtLjgzSDYuMThsLS4wMS0yLjc1LS4wMi0uMzcuMDUtLjM0LjExLS4zMS4xNy0uMjguMjUtLjI2LjMxLS4yMy4zOC0uMi40NC0uMTguNTEtLjE1LjU4LS4xMi42NC0uMS43MS0uMDYuNzctLjA0Ljg0LS4wMiAxLjI3LjA1em0tNi4zIDEuOThsLS4yMy4zMy0uMDguNDEuMDguNDEuMjMuMzQuMzMuMjIuNDEuMDkuNDEtLjA5LjMzLS4yMi4yMy0uMzQuMDgtLjQxLS4wOC0uNDEtLjIzLS4zMy0uMzMtLjIyLS40MS0uMDktLjQxLjA5em0xMy4wOSAzLjk1bC4yOC4wNi4zMi4xMi4zNS4xOC4zNi4yNy4zNi4zNS4zNS40Ny4zMi41OS4yOC43My4yMS44OC4xNCAxLjA0LjA1IDEuMjMtLjA2IDEuMjMtLjE2IDEuMDQtLjI0Ljg2LS4zMi43MS0uMzYuNTctLjQuNDUtLjQyLjMzLS40Mi4yNC0uNC4xNi0uMzYuMDktLjMyLjA1LS4yNC4wMi0uMTYtLjAxaC04LjIydi44Mmg1Ljg0bC4wMSAyLjc2LjAyLjM2LS4wNS4zNC0uMTEuMzEtLjE3LjI5LS4yNS4yNS0uMzEuMjQtLjM4LjItLjQ0LjE3LS41MS4xNS0uNTguMTMtLjY0LjA5LS43MS4wNy0uNzcuMDQtLjg0LjAxLTEuMjctLjA0LTEuMDctLjE0LS45LS4yLS43My0uMjUtLjU5LS4zLS40NS0uMzMtLjM0LS4zNC0uMjUtLjM0LS4xNi0uMzMtLjEtLjMtLjA0LS4yNS0uMDItLjIuMDEtLjEzdi01LjM0bC4wNS0uNjQuMTMtLjU0LjIxLS40Ni4yNi0uMzguMy0uMzIuMzMtLjI0LjM1LS4yLjM1LS4xNC4zMy0uMS4zLS4wNi4yNi0uMDQuMjEtLjAyLjEzLS4wMWg1Ljg0bC42OS0uMDUuNTktLjE0LjUtLjIxLjQxLS4yOC4zMy0uMzIuMjctLjM1LjItLjM2LjE1LS4zNi4xLS4zNS4wNy0uMzIuMDQtLjI4LjAyLS4yMVY2LjA3aDIuMDlsLjE0LjAxem0tNi40NyAxNC4yNWwtLjIzLjMzLS4wOC40MS4wOC40MS4yMy4zMy4zMy4yMy40MS4wOC40MS0uMDguMzMtLjIzLjIzLS4zMy4wOC0uNDEtLjA4LS40MS0uMjMtLjMzLS4zMy0uMjMtLjQxLS4wOC0uNDEuMDh6Ii8+PC9zdmc+;imageWidth=26;imageHeight=26;imageAlign=center;imageVerticalAlign=top;spacingTop=34;" vertex="1" parent="1">
+          <mxGeometry x="362" y="78" width="172" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-t3d" value="&lt;b&gt;kf_t3d.py&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:14px&quot; color=&quot;#64748b&quot;&gt;T3D library&lt;/font&gt;" style="shape=label;rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;fontColor=#23303D;strokeWidth=1.5;align=center;verticalAlign=middle;fontSize=17;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiM4MkIzNjYiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0xNCAzdjRhMSAxIDAgMCAwIDEgMWg0IiAvPiA8cGF0aCBkPSJNMTcgMjFoLTEwYTIgMiAwIDAgMSAtMiAtMnYtMTRhMiAyIDAgMCAxIDIgLTJoN2w1IDV2MTFhMiAyIDAgMCAxIC0yIDIiIC8+PC9zdmc+;imageWidth=26;imageHeight=26;imageAlign=center;imageVerticalAlign=top;spacingTop=34;" vertex="1" parent="1">
+          <mxGeometry x="684" y="78" width="172" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-devkit" value="&lt;b&gt;Dev Kit editor&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:14px&quot; color=&quot;#64748b&quot;&gt;Blueprints and tables&lt;/font&gt;" style="shape=label;rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#CCE5FF;strokeColor=#6C8EBF;fontColor=#23303D;strokeWidth=1.5;align=center;verticalAlign=middle;fontSize=17;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiM2QzhFQkYiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0zIDVhMSAxIDAgMCAxIDEgLTFoMTZhMSAxIDAgMCAxIDEgMXYxMGExIDEgMCAwIDEgLTEgMWgtMTZhMSAxIDAgMCAxIC0xIC0xdi0xMCIgLz4gPHBhdGggZD0iTTcgMjBoMTAiIC8+IDxwYXRoIGQ9Ik05IDE2djQiIC8+IDxwYXRoIGQ9Ik0xNSAxNnY0IiAvPjwvc3ZnPg==;imageWidth=26;imageHeight=26;imageAlign=center;imageVerticalAlign=top;spacingTop=34;" vertex="1" parent="1">
+          <mxGeometry x="1006" y="78" width="172" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-data" value="&lt;b&gt;Data scripts&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:14px&quot; color=&quot;#64748b&quot;&gt;data and probes&lt;/font&gt;" style="shape=label;rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;fontColor=#23303D;strokeWidth=1.5;align=center;verticalAlign=middle;fontSize=17;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSIjODJCMzY2Ij48dGl0bGU+UHl0aG9uPC90aXRsZT48cGF0aCBkPSJNMTQuMjUuMThsLjkuMi43My4yNi41OS4zLjQ1LjMyLjM0LjM0LjI1LjM0LjE2LjMzLjEuMy4wNC4yNi4wMi4yLS4wMS4xM1Y4LjVsLS4wNS42My0uMTMuNTUtLjIxLjQ2LS4yNi4zOC0uMy4zMS0uMzMuMjUtLjM1LjE5LS4zNS4xNC0uMzMuMS0uMy4wNy0uMjYuMDQtLjIxLjAySDguNzdsLS42OS4wNS0uNTkuMTQtLjUuMjItLjQxLjI3LS4zMy4zMi0uMjcuMzUtLjIuMzYtLjE1LjM3LS4xLjM1LS4wNy4zMi0uMDQuMjctLjAyLjIxdjMuMDZIMy4xN2wtLjIxLS4wMy0uMjgtLjA3LS4zMi0uMTItLjM1LS4xOC0uMzYtLjI2LS4zNi0uMzYtLjM1LS40Ni0uMzItLjU5LS4yOC0uNzMtLjIxLS44OC0uMTQtMS4wNS0uMDUtMS4yMy4wNi0xLjIyLjE2LTEuMDQuMjQtLjg3LjMyLS43MS4zNi0uNTcuNC0uNDQuNDItLjMzLjQyLS4yNC40LS4xNi4zNi0uMS4zMi0uMDUuMjQtLjAxaC4xNmwuMDYuMDFoOC4xNnYtLjgzSDYuMThsLS4wMS0yLjc1LS4wMi0uMzcuMDUtLjM0LjExLS4zMS4xNy0uMjguMjUtLjI2LjMxLS4yMy4zOC0uMi40NC0uMTguNTEtLjE1LjU4LS4xMi42NC0uMS43MS0uMDYuNzctLjA0Ljg0LS4wMiAxLjI3LjA1em0tNi4zIDEuOThsLS4yMy4zMy0uMDguNDEuMDguNDEuMjMuMzQuMzMuMjIuNDEuMDkuNDEtLjA5LjMzLS4yMi4yMy0uMzQuMDgtLjQxLS4wOC0uNDEtLjIzLS4zMy0uMzMtLjIyLS40MS0uMDktLjQxLjA5em0xMy4wOSAzLjk1bC4yOC4wNi4zMi4xMi4zNS4xOC4zNi4yNy4zNi4zNS4zNS40Ny4zMi41OS4yOC43My4yMS44OC4xNCAxLjA0LjA1IDEuMjMtLjA2IDEuMjMtLjE2IDEuMDQtLjI0Ljg2LS4zMi43MS0uMzYuNTctLjQuNDUtLjQyLjMzLS40Mi4yNC0uNC4xNi0uMzYuMDktLjMyLjA1LS4yNC4wMi0uMTYtLjAxaC04LjIydi44Mmg1Ljg0bC4wMSAyLjc2LjAyLjM2LS4wNS4zNC0uMTEuMzEtLjE3LjI5LS4yNS4yNS0uMzEuMjQtLjM4LjItLjQ0LjE3LS41MS4xNS0uNTguMTMtLjY0LjA5LS43MS4wNy0uNzcuMDQtLjg0LjAxLTEuMjctLjA0LTEuMDctLjE0LS45LS4yLS43My0uMjUtLjU5LS4zLS40NS0uMzMtLjM0LS4zNC0uMjUtLjM0LS4xNi0uMzMtLjEtLjMtLjA0LS4yNS0uMDItLjIuMDEtLjEzdi01LjM0bC4wNS0uNjQuMTMtLjU0LjIxLS40Ni4yNi0uMzguMy0uMzIuMzMtLjI0LjM1LS4yLjM1LS4xNC4zMy0uMS4zLS4wNi4yNi0uMDQuMjEtLjAyLjEzLS4wMWg1Ljg0bC42OS0uMDUuNTktLjE0LjUtLjIxLjQxLS4yOC4zMy0uMzIuMjctLjM1LjItLjM2LjE1LS4zNi4xLS4zNS4wNy0uMzIuMDQtLjI4LjAyLS4yMVY2LjA3aDIuMDlsLjE0LjAxem0tNi40NyAxNC4yNWwtLjIzLjMzLS4wOC40MS4wOC40MS4yMy4zMy4zMy4yMy40MS4wOC40MS0uMDguMzMtLjIzLjIzLS4zMy4wOC0uNDEtLjA4LS40MS0uMjMtLjMzLS4zMy0uMjMtLjQxLS4wOC0uNDEuMDh6Ii8+PC9zdmc+;imageWidth=26;imageHeight=26;imageAlign=center;imageVerticalAlign=top;spacingTop=34;" vertex="1" parent="1">
+          <mxGeometry x="684" y="277" width="172" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-cook" value="&lt;b&gt;cook.ps1&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:14px&quot; color=&quot;#64748b&quot;&gt;RunUAT BuildMod&lt;/font&gt;" style="shape=label;rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;fontColor=#23303D;strokeWidth=1.5;align=center;verticalAlign=middle;fontSize=17;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiM4MkIzNjYiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik01IDdsNSA1bC01IDUiIC8+IDxwYXRoIGQ9Ik0xMiAxOWw3IDAiIC8+PC9zdmc+;imageWidth=26;imageHeight=26;imageAlign=center;imageVerticalAlign=top;spacingTop=34;" vertex="1" parent="1">
+          <mxGeometry x="1328" y="78" width="172" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-deploy" value="&lt;b&gt;deploy-mod.ps1&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:14px&quot; color=&quot;#64748b&quot;&gt;copy and restart&lt;/font&gt;" style="shape=label;rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;fontColor=#23303D;strokeWidth=1.5;align=center;verticalAlign=middle;fontSize=17;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiM4MkIzNjYiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik01IDdsNSA1bC01IDUiIC8+IDxwYXRoIGQ9Ik0xMiAxOWw3IDAiIC8+PC9zdmc+;imageWidth=26;imageHeight=26;imageAlign=center;imageVerticalAlign=top;spacingTop=34;" vertex="1" parent="1">
+          <mxGeometry x="1328" y="277" width="172" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-publish" value="&lt;b&gt;publish-workshop.ps1&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:14px&quot; color=&quot;#64748b&quot;&gt;SteamCMD update&lt;/font&gt;" style="shape=label;rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;fontColor=#23303D;strokeWidth=1.5;align=center;verticalAlign=middle;fontSize=17;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiM4MkIzNjYiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik01IDdsNSA1bC01IDUiIC8+IDxwYXRoIGQ9Ik0xMiAxOWw3IDAiIC8+PC9zdmc+;imageWidth=26;imageHeight=26;imageAlign=center;imageVerticalAlign=top;spacingTop=34;" vertex="1" parent="1">
+          <mxGeometry x="1650" y="78" width="172" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-workshop" value="&lt;b&gt;Steam Workshop&lt;/b&gt;" style="shape=label;rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FFE6CC;strokeColor=#D79B00;fontColor=#23303D;strokeWidth=1.5;align=center;verticalAlign=middle;fontSize=17;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNENzlCMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik02LjY1NyAxOGMtMi41NzIgMCAtNC42NTcgLTIuMDA3IC00LjY1NyAtNC40ODNjMCAtMi40NzUgMi4wODUgLTQuNDgyIDQuNjU3IC00LjQ4MmMuMzkzIC0xLjc2MiAxLjc5NCAtMy4yIDMuNjc1IC0zLjc3M2MxLjg4IC0uNTcyIDMuOTU2IC0uMTkzIDUuNDQ0IDFjMS40ODggMS4xOSAyLjE2MiAzLjAwNyAxLjc3IDQuNzY5aC45OWMxLjkxMyAwIDMuNDY0IDEuNTYgMy40NjQgMy40ODZjMCAxLjkyNyAtMS41NTEgMy40ODcgLTMuNDY1IDMuNDg3aC0xMS44NzgiIC8+PC9zdmc+;imageWidth=26;imageHeight=26;imageAlign=center;imageVerticalAlign=top;spacingTop=34;" vertex="1" parent="1">
+          <mxGeometry x="1650" y="277" width="172" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-client" value="&lt;b&gt;Game client&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:14px&quot; color=&quot;#64748b&quot;&gt;local Steam install&lt;/font&gt;" style="shape=label;rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#B0E3E6;strokeColor=#0E8088;fontColor=#23303D;strokeWidth=1.5;align=center;verticalAlign=middle;fontSize=17;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiMwRTgwODgiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0zIDE5bDE4IDAiIC8+IDxwYXRoIGQ9Ik01IDdhMSAxIDAgMCAxIDEgLTFoMTJhMSAxIDAgMCAxIDEgMXY4YTEgMSAwIDAgMSAtMSAxaC0xMmExIDEgMCAwIDEgLTEgLTFsMCAtOCIgLz48L3N2Zz4=;imageWidth=26;imageHeight=26;imageAlign=center;imageVerticalAlign=top;spacingTop=34;" vertex="1" parent="1">
+          <mxGeometry x="1006" y="277" width="172" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-server" value="&lt;b&gt;Dedicated server&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:14px&quot; color=&quot;#64748b&quot;&gt;Conan Exiles&lt;/font&gt;" style="shape=label;rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#B0E3E6;strokeColor=#0E8088;fontColor=#23303D;strokeWidth=1.5;align=center;verticalAlign=middle;fontSize=17;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiMwRTgwODgiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0zIDdhMyAzIDAgMCAxIDMgLTNoMTJhMyAzIDAgMCAxIDMgM3YyYTMgMyAwIDAgMSAtMyAzaC0xMmEzIDMgMCAwIDEgLTMgLTMiIC8+IDxwYXRoIGQ9Ik0zIDE1YTMgMyAwIDAgMSAzIC0zaDEyYTMgMyAwIDAgMSAzIDN2MmEzIDMgMCAwIDEgLTMgM2gtMTJhMyAzIDAgMCAxIC0zIC0zbDAgLTIiIC8+IDxwYXRoIGQ9Ik03IDhsMCAuMDEiIC8+IDxwYXRoIGQ9Ik03IDE2bDAgLjAxIiAvPjwvc3ZnPg==;imageWidth=26;imageHeight=26;imageAlign=center;imageVerticalAlign=top;spacingTop=34;" vertex="1" parent="1">
+          <mxGeometry x="1328" y="477" width="172" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-legend__channel" value="" style="rounded=0;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="40" y="622" width="20" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-legend__platform" value="" style="rounded=0;html=1;fillColor=#D5E8D4;strokeColor=#82B366;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="176" y="622" width="20" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-legend__sbsa" value="" style="rounded=0;html=1;fillColor=#CCE5FF;strokeColor=#6C8EBF;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="376" y="622" width="20" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-legend__external" value="" style="rounded=0;html=1;fillColor=#FFE6CC;strokeColor=#D79B00;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="576" y="622" width="20" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-legend__scheme" value="" style="rounded=0;html=1;fillColor=#B0E3E6;strokeColor=#0E8088;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="731" y="622" width="20" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-edge0" value="run" style="edgeStyle=orthogonalEdgeStyle;elbow=horizontal;rounded=1;html=1;jettySize=auto;orthogonalLoop=1;endArrow=blockThin;endFill=1;strokeColor=#64748b;strokeWidth=1.5;fontSize=12;fontColor=#475569;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="p1-modder" target="p1-gens">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1-edge1" value="use" style="edgeStyle=orthogonalEdgeStyle;elbow=horizontal;rounded=1;html=1;jettySize=auto;orthogonalLoop=1;endArrow=blockThin;endFill=1;strokeColor=#64748b;strokeWidth=1.5;fontSize=12;fontColor=#475569;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="p1-gens" target="p1-t3d">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1-edge2" value="paste" style="edgeStyle=orthogonalEdgeStyle;elbow=horizontal;rounded=1;html=1;jettySize=auto;orthogonalLoop=1;endArrow=blockThin;endFill=1;strokeColor=#64748b;strokeWidth=1.5;fontSize=12;fontColor=#475569;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="p1-t3d" target="p1-devkit">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1-edge3" value="edit tables" style="edgeStyle=orthogonalEdgeStyle;elbow=horizontal;rounded=1;html=1;jettySize=auto;orthogonalLoop=1;endArrow=blockThin;endFill=1;strokeColor=#64748b;strokeWidth=1.5;fontSize=12;fontColor=#475569;labelBackgroundColor=#ffffff;entryX=0;entryY=0.85;entryDx=0;entryDy=0;" edge="1" parent="1" source="p1-data" target="p1-devkit">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1-edge4" value="cook" style="edgeStyle=orthogonalEdgeStyle;elbow=horizontal;rounded=1;html=1;jettySize=auto;orthogonalLoop=1;endArrow=blockThin;endFill=1;strokeColor=#64748b;strokeWidth=1.5;fontSize=12;fontColor=#475569;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="p1-devkit" target="p1-cook">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1-edge5" value="pak" style="edgeStyle=orthogonalEdgeStyle;elbow=horizontal;rounded=1;html=1;jettySize=auto;orthogonalLoop=1;endArrow=blockThin;endFill=1;strokeColor=#64748b;strokeWidth=1.5;fontSize=12;fontColor=#475569;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p1-cook" target="p1-deploy">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1-edge6" value="copy" style="edgeStyle=orthogonalEdgeStyle;elbow=horizontal;rounded=1;html=1;jettySize=auto;orthogonalLoop=1;endArrow=blockThin;endFill=1;strokeColor=#64748b;strokeWidth=1.5;fontSize=12;fontColor=#475569;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="p1-deploy" target="p1-client">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1-edge7" value="scp" style="edgeStyle=orthogonalEdgeStyle;elbow=horizontal;rounded=1;html=1;jettySize=auto;orthogonalLoop=1;endArrow=blockThin;endFill=1;strokeColor=#64748b;strokeWidth=1.5;fontSize=12;fontColor=#475569;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p1-deploy" target="p1-server">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1-edge8" value="pak" style="edgeStyle=orthogonalEdgeStyle;elbow=horizontal;rounded=1;html=1;jettySize=auto;orthogonalLoop=1;endArrow=blockThin;endFill=1;strokeColor=#64748b;strokeWidth=1.5;fontSize=12;fontColor=#475569;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="p1-cook" target="p1-publish">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1-edge9" value="upload" style="edgeStyle=orthogonalEdgeStyle;elbow=horizontal;rounded=1;html=1;jettySize=auto;orthogonalLoop=1;endArrow=blockThin;endFill=1;strokeColor=#64748b;strokeWidth=1.5;fontSize=12;fontColor=#475569;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p1-publish" target="p1-workshop">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+<diagram id="2-logical-flow" name="Logical flow">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2350" pageHeight="931" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="p2-title" value="&lt;b&gt;KismetForge logical flow&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=middle;fontSize=20;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="2270" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-subtitle" value="from graph code to a running mod" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontColor=#64748b;" vertex="1" parent="1">
+          <mxGeometry x="40" y="46" width="2270" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-band0" value="You" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#94a3b8;dashed=0;verticalAlign=top;align=left;spacingLeft=10;spacingTop=2;fontSize=13;fontStyle=1;fontColor=#334155;" vertex="1" parent="1">
+          <mxGeometry x="40" y="78" width="2270" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-band1" value="Repo scripts" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#94a3b8;dashed=0;verticalAlign=top;align=left;spacingLeft=10;spacingTop=2;fontSize=13;fontStyle=1;fontColor=#334155;" vertex="1" parent="1">
+          <mxGeometry x="40" y="228" width="2270" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-band2" value="Stops" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#e11d48;dashed=0;verticalAlign=top;align=left;spacingLeft=10;spacingTop=2;fontSize=13;fontStyle=1;fontColor=#9f1239;" vertex="1" parent="1">
+          <mxGeometry x="40" y="378" width="2270" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-band3" value="Dev Kit" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#94a3b8;dashed=0;verticalAlign=top;align=left;spacingLeft=10;spacingTop=2;fontSize=13;fontStyle=1;fontColor=#334155;" vertex="1" parent="1">
+          <mxGeometry x="40" y="528" width="2270" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-band4" value="Server and client" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#94a3b8;dashed=0;verticalAlign=top;align=left;spacingLeft=10;spacingTop=2;fontSize=13;fontStyle=1;fontColor=#334155;" vertex="1" parent="1">
+          <mxGeometry x="40" y="678" width="2270" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-txt0" value="Legend" style="text;html=1;align=left;verticalAlign=middle;fontSize=13;fontColor=#475569;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="846" width="100" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-txt1" value="You" style="text;html=1;align=left;verticalAlign=middle;fontSize=13;fontColor=#475569;" vertex="1" parent="1">
+          <mxGeometry x="66" y="871" width="96" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-txt2" value="Scripts in this repo" style="text;html=1;align=left;verticalAlign=middle;fontSize=13;fontColor=#475569;" vertex="1" parent="1">
+          <mxGeometry x="202" y="871" width="160" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-txt3" value="Conan Exiles Dev Kit" style="text;html=1;align=left;verticalAlign=middle;fontSize=13;fontColor=#475569;" vertex="1" parent="1">
+          <mxGeometry x="402" y="871" width="160" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-txt4" value="Stop with an error" style="text;html=1;align=left;verticalAlign=middle;fontSize=13;fontColor=#475569;" vertex="1" parent="1">
+          <mxGeometry x="602" y="871" width="145" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-txt5" value="Game server and game client" style="text;html=1;align=left;verticalAlign=middle;fontSize=13;fontColor=#475569;" vertex="1" parent="1">
+          <mxGeometry x="787" y="871" width="212" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-run" value="&lt;b&gt;Run generator&lt;/b&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;fontColor=#23303D;strokeWidth=1.5;align=center;verticalAlign=middle;fontSize=17;" vertex="1" parent="1">
+          <mxGeometry x="70" y="122" width="150" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-t3d" value="&lt;b&gt;Write T3D file&lt;/b&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;fontColor=#23303D;strokeWidth=1.5;align=center;verticalAlign=middle;fontSize=17;" vertex="1" parent="1">
+          <mxGeometry x="310" y="272" width="150" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-paste" value="&lt;b&gt;Paste graph&lt;/b&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#CCE5FF;strokeColor=#6C8EBF;fontColor=#23303D;strokeWidth=1.5;align=center;verticalAlign=middle;fontSize=17;" vertex="1" parent="1">
+          <mxGeometry x="550" y="572" width="150" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-data" value="&lt;b&gt;Edit data tables&lt;/b&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#CCE5FF;strokeColor=#6C8EBF;fontColor=#23303D;strokeWidth=1.5;align=center;verticalAlign=middle;fontSize=17;" vertex="1" parent="1">
+          <mxGeometry x="790" y="572" width="150" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-cook" value="&lt;b&gt;Cook pak&lt;/b&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;fontColor=#23303D;strokeWidth=1.5;align=center;verticalAlign=middle;fontSize=17;" vertex="1" parent="1">
+          <mxGeometry x="1030" y="272" width="150" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-refuse" value="&lt;b&gt;Editor open&lt;/b&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FFE6CC;strokeColor=#D79B00;fontColor=#23303D;strokeWidth=1.5;align=center;verticalAlign=middle;fontSize=17;" vertex="1" parent="1">
+          <mxGeometry x="1270" y="422" width="150" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-deploy" value="&lt;b&gt;Deploy pak&lt;/b&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;fontColor=#23303D;strokeWidth=1.5;align=center;verticalAlign=middle;fontSize=17;" vertex="1" parent="1">
+          <mxGeometry x="1510" y="272" width="150" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-server" value="&lt;b&gt;Server mounts pak&lt;/b&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#B0E3E6;strokeColor=#0E8088;fontColor=#23303D;strokeWidth=1.5;align=center;verticalAlign=middle;fontSize=17;" vertex="1" parent="1">
+          <mxGeometry x="1750" y="722" width="150" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-client" value="&lt;b&gt;Client joins&lt;/b&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#B0E3E6;strokeColor=#0E8088;fontColor=#23303D;strokeWidth=1.5;align=center;verticalAlign=middle;fontSize=17;" vertex="1" parent="1">
+          <mxGeometry x="1990" y="722" width="150" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-legend__channel" value="" style="rounded=0;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="40" y="868" width="20" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-legend__platform" value="" style="rounded=0;html=1;fillColor=#D5E8D4;strokeColor=#82B366;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="176" y="868" width="20" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-legend__sbsa" value="" style="rounded=0;html=1;fillColor=#CCE5FF;strokeColor=#6C8EBF;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="376" y="868" width="20" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-legend__external" value="" style="rounded=0;html=1;fillColor=#FFE6CC;strokeColor=#D79B00;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="576" y="868" width="20" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-legend__scheme" value="" style="rounded=0;html=1;fillColor=#B0E3E6;strokeColor=#0E8088;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="761" y="868" width="20" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-edge0" value="1" style="edgeStyle=orthogonalEdgeStyle;elbow=horizontal;rounded=1;html=1;jettySize=auto;orthogonalLoop=1;endArrow=blockThin;endFill=1;strokeColor=#64748b;strokeWidth=1.5;fontSize=12;fontColor=#475569;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="p2-run" target="p2-t3d">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p2-edge1" value="2" style="edgeStyle=orthogonalEdgeStyle;elbow=horizontal;rounded=1;html=1;jettySize=auto;orthogonalLoop=1;endArrow=blockThin;endFill=1;strokeColor=#64748b;strokeWidth=1.5;fontSize=12;fontColor=#475569;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="p2-t3d" target="p2-paste">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p2-edge2" value="3" style="edgeStyle=orthogonalEdgeStyle;elbow=horizontal;rounded=1;html=1;jettySize=auto;orthogonalLoop=1;endArrow=blockThin;endFill=1;strokeColor=#64748b;strokeWidth=1.5;fontSize=12;fontColor=#475569;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="p2-paste" target="p2-data">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p2-edge3" value="4" style="edgeStyle=orthogonalEdgeStyle;elbow=horizontal;rounded=1;html=1;jettySize=auto;orthogonalLoop=1;endArrow=blockThin;endFill=1;strokeColor=#64748b;strokeWidth=1.5;fontSize=12;fontColor=#475569;labelBackgroundColor=#ffffff;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="p2-data" target="p2-cook">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p2-edge4" value="4b" style="edgeStyle=orthogonalEdgeStyle;elbow=horizontal;rounded=1;html=1;jettySize=auto;orthogonalLoop=1;endArrow=blockThin;endFill=1;strokeColor=#64748b;strokeWidth=1.5;fontSize=12;fontColor=#475569;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="p2-cook" target="p2-refuse">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p2-edge5" value="5" style="edgeStyle=orthogonalEdgeStyle;elbow=horizontal;rounded=1;html=1;jettySize=auto;orthogonalLoop=1;endArrow=blockThin;endFill=1;strokeColor=#64748b;strokeWidth=1.5;fontSize=12;fontColor=#475569;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="p2-cook" target="p2-deploy">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p2-edge6" value="6" style="edgeStyle=orthogonalEdgeStyle;elbow=horizontal;rounded=1;html=1;jettySize=auto;orthogonalLoop=1;endArrow=blockThin;endFill=1;strokeColor=#64748b;strokeWidth=1.5;fontSize=12;fontColor=#475569;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="p2-deploy" target="p2-server">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p2-edge7" value="7" style="edgeStyle=orthogonalEdgeStyle;elbow=horizontal;rounded=1;html=1;jettySize=auto;orthogonalLoop=1;endArrow=blockThin;endFill=1;strokeColor=#64748b;strokeWidth=1.5;fontSize=12;fontColor=#475569;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="p2-deploy" target="p2-client">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p2-edge8" value="8" style="edgeStyle=orthogonalEdgeStyle;elbow=horizontal;rounded=1;html=1;jettySize=auto;orthogonalLoop=1;endArrow=blockThin;endFill=1;strokeColor=#64748b;strokeWidth=1.5;fontSize=12;fontColor=#475569;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="p2-server" target="p2-client">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+<diagram id="3-physical-deployment" name="Physical deployment">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1143" pageHeight="751" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="p3-title" value="&lt;b&gt;KismetForge physical deployment&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=middle;fontSize=20;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="1063" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-subtitle" value="where each part runs" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontColor=#64748b;" vertex="1" parent="1">
+          <mxGeometry x="40" y="46" width="1063" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-band0" value="Windows PC" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#d97706;dashed=1;dashPattern=8 8;verticalAlign=top;align=left;spacingLeft=10;spacingTop=2;fontSize=13;fontStyle=1;fontColor=#b45309;" vertex="1" parent="1">
+          <mxGeometry x="40" y="78" width="546" height="370" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-band1" value="Linux game server" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#d97706;dashed=1;dashPattern=8 8;verticalAlign=top;align=left;spacingLeft=10;spacingTop=2;fontSize=13;fontStyle=1;fontColor=#b45309;" vertex="1" parent="1">
+          <mxGeometry x="799" y="277" width="224" height="371" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-txt0" value="Legend" style="text;html=1;align=left;verticalAlign=middle;fontSize=13;fontColor=#475569;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="666" width="100" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-txt1" value="Scripts and files on your Windows PC" style="text;html=1;align=left;verticalAlign=middle;fontSize=13;fontColor=#475569;" vertex="1" parent="1">
+          <mxGeometry x="66" y="691" width="280" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-txt2" value="Conan Exiles Dev Kit on your PC" style="text;html=1;align=left;verticalAlign=middle;fontSize=13;fontColor=#475569;" vertex="1" parent="1">
+          <mxGeometry x="386" y="691" width="242" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-txt3" value="Remote host or Steam service" style="text;html=1;align=left;verticalAlign=middle;fontSize=13;fontColor=#475569;" vertex="1" parent="1">
+          <mxGeometry x="668" y="691" width="220" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-txt4" value="Game client on your PC" style="text;html=1;align=left;verticalAlign=middle;fontSize=13;fontColor=#475569;" vertex="1" parent="1">
+          <mxGeometry x="928" y="691" width="175" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-scripts" value="&lt;b&gt;PowerShell scripts&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:14px&quot; color=&quot;#64748b&quot;&gt;tools folder&lt;/font&gt;" style="shape=label;rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;fontColor=#23303D;strokeWidth=1.5;align=center;verticalAlign=middle;fontSize=17;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiM4MkIzNjYiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik01IDdsNSA1bC01IDUiIC8+IDxwYXRoIGQ9Ik0xMiAxOWw3IDAiIC8+PC9zdmc+;imageWidth=26;imageHeight=26;imageAlign=center;imageVerticalAlign=top;spacingTop=34;" vertex="1" parent="1">
+          <mxGeometry x="66" y="118" width="172" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-devkit" value="&lt;b&gt;Dev Kit&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:14px&quot; color=&quot;#64748b&quot;&gt;RunUAT and editor&lt;/font&gt;" style="shape=label;rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#CCE5FF;strokeColor=#6C8EBF;fontColor=#23303D;strokeWidth=1.5;align=center;verticalAlign=middle;fontSize=17;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiM2QzhFQkYiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0zIDVhMSAxIDAgMCAxIDEgLTFoMTZhMSAxIDAgMCAxIDEgMXYxMGExIDEgMCAwIDEgLTEgMWgtMTZhMSAxIDAgMCAxIC0xIC0xdi0xMCIgLz4gPHBhdGggZD0iTTcgMjBoMTAiIC8+IDxwYXRoIGQ9Ik05IDE2djQiIC8+IDxwYXRoIGQ9Ik0xNSAxNnY0IiAvPjwvc3ZnPg==;imageWidth=26;imageHeight=26;imageAlign=center;imageVerticalAlign=top;spacingTop=34;" vertex="1" parent="1">
+          <mxGeometry x="388" y="118" width="172" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-steam" value="&lt;b&gt;Steam Workshop&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:14px&quot; color=&quot;#64748b&quot;&gt;app 440900&lt;/font&gt;" style="shape=label;rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FFE6CC;strokeColor=#D79B00;fontColor=#23303D;strokeWidth=1.5;align=center;verticalAlign=middle;fontSize=17;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNENzlCMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik02LjY1NyAxOGMtMi41NzIgMCAtNC42NTcgLTIuMDA3IC00LjY1NyAtNC40ODNjMCAtMi40NzUgMi4wODUgLTQuNDgyIDQuNjU3IC00LjQ4MmMuMzkzIC0xLjc2MiAxLjc5NCAtMy4yIDMuNjc1IC0zLjc3M2MxLjg4IC0uNTcyIDMuOTU2IC0uMTkzIDUuNDQ0IDFjMS40ODggMS4xOSAyLjE2MiAzLjAwNyAxLjc3IDQuNzY5aC45OWMxLjkxMyAwIDMuNDY0IDEuNTYgMy40NjQgMy40ODZjMCAxLjkyNyAtMS41NTEgMy40ODcgLTMuNDY1IDMuNDg3aC0xMS44NzgiIC8+PC9zdmc+;imageWidth=26;imageHeight=26;imageAlign=center;imageVerticalAlign=top;spacingTop=34;" vertex="1" parent="1">
+          <mxGeometry x="825" y="118" width="172" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-client" value="&lt;b&gt;Steam client Mods&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:14px&quot; color=&quot;#64748b&quot;&gt;ConanSandbox Mods&lt;/font&gt;" style="shape=label;rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#B0E3E6;strokeColor=#0E8088;fontColor=#23303D;strokeWidth=1.5;align=center;verticalAlign=middle;fontSize=17;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiMwRTgwODgiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik03IDIxaDEwYTIgMiAwIDAgMCAyIC0ydi0xNGEyIDIgMCAwIDAgLTIgLTJoLTYuMTcyYTIgMiAwIDAgMCAtMS40MTQgLjU4NmwtMy44MjggMy44MjhhMiAyIDAgMCAwIC0uNTg2IDEuNDE0djEwLjE3MmEyIDIgMCAwIDAgMiAyIiAvPiA8cGF0aCBkPSJNMTMgNnYyIiAvPiA8cGF0aCBkPSJNMTYgNnYyIiAvPiA8cGF0aCBkPSJNMTAgN3YxIiAvPjwvc3ZnPg==;imageWidth=26;imageHeight=26;imageAlign=center;imageVerticalAlign=top;spacingTop=34;" vertex="1" parent="1">
+          <mxGeometry x="66" y="317" width="172" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-dist" value="&lt;b&gt;dist folder&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:14px&quot; color=&quot;#64748b&quot;&gt;ModName.pak&lt;/font&gt;" style="shape=label;rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;fontColor=#23303D;strokeWidth=1.5;align=center;verticalAlign=middle;fontSize=17;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiM4MkIzNjYiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0xNCAzdjRhMSAxIDAgMCAwIDEgMWg0IiAvPiA8cGF0aCBkPSJNMTcgMjFoLTEwYTIgMiAwIDAgMSAtMiAtMnYtMTRhMiAyIDAgMCAxIDIgLTJoN2w1IDV2MTFhMiAyIDAgMCAxIC0yIDIiIC8+PC9zdmc+;imageWidth=26;imageHeight=26;imageAlign=center;imageVerticalAlign=top;spacingTop=34;" vertex="1" parent="1">
+          <mxGeometry x="388" y="317" width="172" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-mods" value="&lt;b&gt;Server Mods folder&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:14px&quot; color=&quot;#64748b&quot;&gt;pak and modlist.txt&lt;/font&gt;" style="shape=label;rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FFE6CC;strokeColor=#D79B00;fontColor=#23303D;strokeWidth=1.5;align=center;verticalAlign=middle;fontSize=17;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNENzlCMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik03IDIxaDEwYTIgMiAwIDAgMCAyIC0ydi0xNGEyIDIgMCAwIDAgLTIgLTJoLTYuMTcyYTIgMiAwIDAgMCAtMS40MTQgLjU4NmwtMy44MjggMy44MjhhMiAyIDAgMCAwIC0uNTg2IDEuNDE0djEwLjE3MmEyIDIgMCAwIDAgMiAyIiAvPiA8cGF0aCBkPSJNMTMgNnYyIiAvPiA8cGF0aCBkPSJNMTYgNnYyIiAvPiA8cGF0aCBkPSJNMTAgN3YxIiAvPjwvc3ZnPg==;imageWidth=26;imageHeight=26;imageAlign=center;imageVerticalAlign=top;spacingTop=34;" vertex="1" parent="1">
+          <mxGeometry x="825" y="317" width="172" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-service" value="&lt;b&gt;conan-server&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:14px&quot; color=&quot;#64748b&quot;&gt;systemd, port 7777&lt;/font&gt;" style="shape=label;rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FFE6CC;strokeColor=#D79B00;fontColor=#23303D;strokeWidth=1.5;align=center;verticalAlign=middle;fontSize=17;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNENzlCMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0zIDdhMyAzIDAgMCAxIDMgLTNoMTJhMyAzIDAgMCAxIDMgM3YyYTMgMyAwIDAgMSAtMyAzaC0xMmEzIDMgMCAwIDEgLTMgLTMiIC8+IDxwYXRoIGQ9Ik0zIDE1YTMgMyAwIDAgMSAzIC0zaDEyYTMgMyAwIDAgMSAzIDN2MmEzIDMgMCAwIDEgLTMgM2gtMTJhMyAzIDAgMCAxIC0zIC0zbDAgLTIiIC8+IDxwYXRoIGQ9Ik03IDhsMCAuMDEiIC8+IDxwYXRoIGQ9Ik03IDE2bDAgLjAxIiAvPjwvc3ZnPg==;imageWidth=26;imageHeight=26;imageAlign=center;imageVerticalAlign=top;spacingTop=34;" vertex="1" parent="1">
+          <mxGeometry x="825" y="517" width="172" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-legend__platform" value="" style="rounded=0;html=1;fillColor=#D5E8D4;strokeColor=#82B366;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="40" y="688" width="20" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-legend__sbsa" value="" style="rounded=0;html=1;fillColor=#CCE5FF;strokeColor=#6C8EBF;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="360" y="688" width="20" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-legend__external" value="" style="rounded=0;html=1;fillColor=#FFE6CC;strokeColor=#D79B00;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="642" y="688" width="20" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-legend__scheme" value="" style="rounded=0;html=1;fillColor=#B0E3E6;strokeColor=#0E8088;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="902" y="688" width="20" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-edge0" value="cook" style="edgeStyle=orthogonalEdgeStyle;elbow=horizontal;rounded=1;html=1;jettySize=auto;orthogonalLoop=1;endArrow=blockThin;endFill=1;strokeColor=#64748b;strokeWidth=1.5;fontSize=12;fontColor=#475569;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="p3-scripts" target="p3-devkit">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p3-edge1" value="pak" style="edgeStyle=orthogonalEdgeStyle;elbow=horizontal;rounded=1;html=1;jettySize=auto;orthogonalLoop=1;endArrow=blockThin;endFill=1;strokeColor=#64748b;strokeWidth=1.5;fontSize=12;fontColor=#475569;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p3-devkit" target="p3-dist">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p3-edge2" value="copy" style="edgeStyle=orthogonalEdgeStyle;elbow=horizontal;rounded=1;html=1;jettySize=auto;orthogonalLoop=1;endArrow=blockThin;endFill=1;strokeColor=#64748b;strokeWidth=1.5;fontSize=12;fontColor=#475569;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="p3-dist" target="p3-client">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p3-edge3" value="ssh and scp" style="edgeStyle=orthogonalEdgeStyle;elbow=horizontal;rounded=1;html=1;jettySize=auto;orthogonalLoop=1;endArrow=blockThin;endFill=1;strokeColor=#64748b;strokeWidth=1.5;fontSize=12;fontColor=#475569;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="p3-dist" target="p3-mods">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p3-edge4" value="restart" style="edgeStyle=orthogonalEdgeStyle;elbow=horizontal;rounded=1;html=1;jettySize=auto;orthogonalLoop=1;endArrow=blockThin;endFill=1;strokeColor=#64748b;strokeWidth=1.5;fontSize=12;fontColor=#475569;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p3-mods" target="p3-service">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p3-edge5" value="upload" style="edgeStyle=orthogonalEdgeStyle;elbow=horizontal;rounded=1;html=1;jettySize=auto;orthogonalLoop=1;endArrow=blockThin;endFill=1;strokeColor=#64748b;strokeWidth=1.5;fontSize=12;fontColor=#475569;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="p3-devkit" target="p3-steam">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
